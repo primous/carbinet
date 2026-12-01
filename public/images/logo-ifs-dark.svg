@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" fill="none" role="img" aria-label="International Fisc Solving">
+  <g stroke="#1B72D6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="28" cy="30" r="18" />
+    <path d="M28 48c9.5 0 15.5-5 19-14l5-14" />
+    <path d="M52 20h6" />
+  </g>
+  <g stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">
+    <line x1="20" y1="22" x2="36" y2="22" />
+    <line x1="20" y1="27" x2="36" y2="27" />
+    <line x1="20" y1="32" x2="36" y2="32" />
+    <line x1="20" y1="37" x2="36" y2="37" />
+  </g>
+  <text x="72" y="21" fill="#E4E4E7" font-family="Poppins, system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" letter-spacing="0.01em">International</text>
+  <text x="72" y="47" fill="#FFFFFF" font-family="Poppins, system-ui, -apple-system, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.03em">Fisc <tspan fill="#1B72D6">Solving</tspan></text>
+</svg>
