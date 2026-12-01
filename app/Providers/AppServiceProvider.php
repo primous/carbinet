@@ -7,6 +7,7 @@ use App\Models\Pilier;
 use App\Models\Service;
 use App\Observers\CabinetCacheObserver;
 use App\Support\CabinetSettings;
+use Filament\Tables\Table;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Event;
@@ -38,5 +39,13 @@ class AppServiceProvider extends ServiceProvider
                 $event->user->forceFill(['last_login_at' => now()])->saveQuietly();
             }
         });
+
+        // En mode session par cookie (Vercel serverless), éviter de stocker l'état des tableaux Filament
+        // dans le cookie pour rester largement sous la limite des 4 Ko par cookie.
+        if (config('session.driver') === 'cookie') {
+            Table::configureUsing(function (Table $table): void {
+                $table->persistInSession(false);
+            });
+        }
     }
 }

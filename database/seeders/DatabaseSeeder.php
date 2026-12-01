@@ -21,13 +21,23 @@ use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
+    /**
+     * Hash bcrypt fixe de « IfsCabinet2026! » (coût 12) afin que plusieurs instances
+     * serverless Vercel partagent exactement le même hash face à AuthenticateSession.
+     */
+    private const DEFAULT_ADMIN_PASSWORD_HASH = '$2y$12$VGa4cZciid3Tso3Z09Cb4e3IQvyulZhQGRKQfg7r5U5.4qrDAVSPq';
+
     public function run(): void
     {
+        $defaultPassword = (int) config('hashing.bcrypt.rounds', 12) >= 12
+            ? self::DEFAULT_ADMIN_PASSWORD_HASH
+            : Hash::make('IfsCabinet2026!');
+
         $admin = User::query()->firstOrCreate(
             ['email' => 'orpheric.tokpo@ifscabinetconseil.com'],
             [
                 'name' => 'Orpheric Joris TOKPO',
-                'password' => Hash::make('IfsCabinet2026!'),
+                'password' => $defaultPassword,
                 'role' => UserRole::SuperAdmin,
                 'actif' => true,
                 'email_verified_at' => now(),
@@ -38,7 +48,7 @@ class DatabaseSeeder extends Seeder
             ['email' => 'conseil@ifscabinetconseil.com'],
             [
                 'name' => 'Collaborateur Fiscal IFS',
-                'password' => Hash::make('IfsCabinet2026!'),
+                'password' => $defaultPassword,
                 'role' => UserRole::Collaborateur,
                 'actif' => true,
                 'email_verified_at' => now(),
@@ -49,7 +59,7 @@ class DatabaseSeeder extends Seeder
             ['email' => 'secretariat@ifscabinetconseil.com'],
             [
                 'name' => 'Secrétariat IFS',
-                'password' => Hash::make('IfsCabinet2026!'),
+                'password' => $defaultPassword,
                 'role' => UserRole::Secretariat,
                 'actif' => true,
                 'email_verified_at' => now(),
