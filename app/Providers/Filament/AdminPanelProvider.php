@@ -25,7 +25,11 @@ class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
-        return $panel
+        $manifestPath = public_path('build/manifest.json');
+        $hasCustomViteTheme = is_file($manifestPath)
+            && str_contains((string) file_get_contents($manifestPath), 'resources/css/filament/admin/theme.css');
+
+        $panel = $panel
             ->default()
             ->id('admin')
             ->path('admin')
@@ -33,9 +37,14 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogo(asset('images/logo.png'))
             ->brandLogoHeight('2rem')
             ->favicon(asset('images/logo.png'))
-            ->font('Geist Sans', provider: LocalFontProvider::class)
-            ->darkMode(false)
-            ->viteTheme('resources/css/filament/admin/theme.css')
+            ->font('Poppins', provider: LocalFontProvider::class)
+            ->darkMode(false);
+
+        if ($hasCustomViteTheme) {
+            $panel->viteTheme('resources/css/filament/admin/theme.css');
+        }
+
+        return $panel
             ->login()
             ->colors([
                 'primary' => Color::hex('#1B72D6'),

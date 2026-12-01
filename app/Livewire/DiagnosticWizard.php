@@ -3,10 +3,11 @@
 namespace App\Livewire;
 
 use App\Actions\RunDiagnosticAction;
+use App\Support\CabinetSettings;
 use App\Support\DiagnosticQuestions;
 use Illuminate\Support\Facades\RateLimiter;
-use Livewire\Attributes\Validate;
 use Illuminate\Validation\Rule;
+use Livewire\Attributes\Validate;
 use Livewire\Component;
 
 class DiagnosticWizard extends Component
@@ -135,7 +136,7 @@ class DiagnosticWizard extends Component
 
     public function getWhatsappUrlProperty(): string
     {
-        $number = \App\Support\CabinetSettings::get('whatsapp', '2290196242024');
+        $number = CabinetSettings::get('whatsapp', '2290196242024');
         $text = sprintf(
             'Bonjour Cabinet IFS, je viens de réaliser mon Diagnostic Fiscal Express (#%d) : score %d/100 (niveau %s). Nom : %s. Je souhaite échanger sur mes 3 recommandations.',
             $this->diagnosticId ?? 0,

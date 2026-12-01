@@ -4,7 +4,7 @@ namespace App\Livewire;
 
 use App\Actions\BookAppointmentAction;
 use App\Models\Diagnostic;
-use App\Models\Service;
+use App\Models\Pilier;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\On;
@@ -127,7 +127,7 @@ class AppointmentForm extends Component
     public function render()
     {
         // « Besoin principal » : les 10 services regroupés par pilier.
-        $services = \App\Models\Pilier::query()
+        $services = Pilier::query()
             ->ordered()
             ->with(['services' => fn ($query) => $query->actif()->ordered()])
             ->get()

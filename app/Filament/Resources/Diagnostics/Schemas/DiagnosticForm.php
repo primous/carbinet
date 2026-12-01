@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Diagnostics\Schemas;
 
 use App\Enums\DiagnosticFollowUpStatus;
 use App\Enums\DiagnosticRiskLevel;
+use App\Support\DiagnosticQuestions;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\TextInput;
@@ -33,7 +34,7 @@ class DiagnosticForm
                             ->maxLength(150),
                         Select::make('profil')
                             ->label('Profil juridique')
-            ->options(collect(\App\Support\DiagnosticQuestions::STEPS[1]['options'])->mapWithKeys(fn ($o, $k) => [$k => $o['title']])->all() + [
+                            ->options(collect(DiagnosticQuestions::STEPS[1]['options'])->mapWithKeys(fn ($o, $k) => [$k => $o['title']])->all() + [
                                 // Anciennes réponses (diagnostics antérieurs)
                                 'pme_sarl' => 'PME / PMI (SARL, SA, SAS)',
                                 'entreprise_individuelle' => 'Entreprise individuelle',

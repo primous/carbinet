@@ -144,11 +144,11 @@ return [
         'items' => [
             [
                 'q' => 'Combien coûte une consultation ?',
-                'a' => "Le tarif dépend de la nature de votre dossier : conseil ponctuel, régularisation ou accompagnement annuel. Il vous est communiqué par écrit avant tout engagement, après un premier échange pour bien comprendre votre besoin. Le Diagnostic Express en ligne est gratuit.",
+                'a' => 'Le tarif dépend de la nature de votre dossier : conseil ponctuel, régularisation ou accompagnement annuel. Il vous est communiqué par écrit avant tout engagement, après un premier échange pour bien comprendre votre besoin. Le Diagnostic Express en ligne est gratuit.',
             ],
             [
                 'q' => 'Mes informations restent-elles confidentielles ?',
-                'a' => "Oui. Les informations transmises par le diagnostic, le formulaire ou en consultation servent uniquement à traiter votre demande. Elles ne sont jamais communiquées à des tiers et chaque dossier est traité avec la plus stricte confidentialité.",
+                'a' => 'Oui. Les informations transmises par le diagnostic, le formulaire ou en consultation servent uniquement à traiter votre demande. Elles ne sont jamais communiquées à des tiers et chaque dossier est traité avec la plus stricte confidentialité.',
             ],
             [
                 'q' => "Pouvez-vous m'accompagner à distance ?",
@@ -167,7 +167,7 @@ return [
                 'a' => "Un comptable enregistre et déclare. Le Cabinet IFS SARL assure aussi ce travail, mais l'associe à une lecture fiscale et juridique de votre situation : choix du régime, optimisation légale, sécurisation de vos contrats et assistance en cas de contrôle.",
             ],
             [
-                'q' => "Je viens de recevoir un avis de vérification de la DGI. Que faire ?",
+                'q' => 'Je viens de recevoir un avis de vérification de la DGI. Que faire ?',
                 'a' => "Ne répondez pas dans l'urgence et ne transmettez aucun document sans l'avoir vérifié. Contactez le cabinet au plus vite : nous analysons l'avis, préparons les pièces justificatives et vous assistons dans vos échanges avec l'administration.",
             ],
             [
